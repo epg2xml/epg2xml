@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=77", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 py-modules = []
-packages = ["epg2xml"]
+packages = ["epg2xml", "epg2xml.providers"]
 
 [tool.setuptools_scm]
 write_to = "epg2xml/_version.py"
@@ -15,7 +15,8 @@ name = "epg2xml"
 description = "웹 상의 소스를 취합하여 EPG를 만드는 프로그램"
 readme = "README.md"
 requires-python = ">=3.10, <3.16"
-license = {file = "LICENSE"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [
     {name = "epg2xml", email = "epg3xml@gmail.com"}
 ]
