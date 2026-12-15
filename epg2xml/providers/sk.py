@@ -34,18 +34,22 @@ class SK(EPGProvider):
 
     def get_svc_channels(self) -> List[dict]:
         svc_channels = []
-        url = "https://www.bworld.co.kr/content/realtime/realtime_list.ajax"
-        params = {"pack": "PM50305785"}
+        url = "https://www.bworld.co.kr/services/channel-lineup/realtime_list"
+        data = self.request(url)
+        if not isinstance(data, dict) or not isinstance(data.get("result"), list):
+            self.log.error("예상치 못한 채널 목록 응답: %s", url)
+            return svc_channels
+
         c_name = ""
-        for x in self.request(url, params=params):
+        for x in data["result"]:
             if x["depth"] == "1":
-                c_name = x["m_name"]
-            elif x["depth"] == "2" and c_name and c_name not in ["프로모션"]:
+                c_name = x["mname"]
+            elif x["depth"] == "2" and c_name and c_name != "프로모션":
                 svc_channels.append(
                     {
-                        "Name": unescape(x["m_name"]),
-                        "No": str(x["ch_no"]),
-                        "ServiceId": x["id_svc"],
+                        "Name": unescape(x["mname"]),
+                        "No": str(x["chNo"]),
+                        "ServiceId": x["idSvc"],
                         "Category": c_name,
                     }
                 )
@@ -66,7 +70,7 @@ class SK(EPGProvider):
                 self.provider_name,
                 max_ndays,
             )
-        url = "https://www.bworld.co.kr/myb/core-prod/product/btv-channel/week-frmt-list"
+        url = "https://www.bworld.co.kr/services/live-schedule/btv-channel/week-frmt-list"
         params = {"idSvc": "SVCID", "stdDt": "EPGDATE", "gubun": "week"}
 
         for idx, _ch in enumerate(self.req_channels):
