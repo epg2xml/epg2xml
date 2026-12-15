@@ -70,7 +70,7 @@ class SK(EPGProvider):
                 self.provider_name,
                 max_ndays,
             )
-        url = "https://www.bworld.co.kr/myb/core-prod/product/btv-channel/week-frmt-list"
+        url = "https://www.bworld.co.kr/services/live-schedule/btv-channel/week-frmt-list"
         params = {"idSvc": "SVCID", "stdDt": "EPGDATE", "gubun": "week"}
 
         for idx, _ch in enumerate(self.req_channels):
