@@ -14,8 +14,6 @@ from epg2xml.providers.all import get_provider_spec
 
 
 def setup_logging():
-    log_fmt = "%(asctime)-15s %(levelname)-8s %(name)-7s: %(message)s"
-    formatter = logging.Formatter(log_fmt, datefmt="%Y/%m/%d %H:%M:%S")
     root_logger = logging.getLogger()
     root_logger.setLevel(logging.DEBUG)
 
@@ -23,9 +21,6 @@ def setup_logging():
     logging.getLogger("urllib3.connectionpool").setLevel(logging.ERROR)
     logging.getLogger("curl_cffi").setLevel(logging.ERROR)
 
-    console_handler = logging.StreamHandler()
-    console_handler.setFormatter(formatter)
-    root_logger.addHandler(console_handler)
     return root_logger.getChild("CHECK")
 
 
